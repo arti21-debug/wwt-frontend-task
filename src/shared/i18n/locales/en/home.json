@@ -1,4 +1,5 @@
 {
 	"title": "WinWinTravel frontend test task",
-	"openFilter": "Open filter"
+	"openFilter": "Open filter",
+	"appliedFilters": "Applied filters"
 }
