@@ -2,4 +2,12 @@
 // allows you to do things like:
 // expect(element).toHaveTextContent(/react/i)
 // learn more: https://github.com/testing-library/jest-dom
-import '@testing-library/jest-dom'
+import '@testing-library/jest-dom/vitest'
+
+// jsdom не умеет открывать <dialog>, поэтому имитируем только сам факт открытия
+HTMLDialogElement.prototype.showModal = function () {
+	this.open = true
+}
+HTMLDialogElement.prototype.close = function () {
+	this.open = false
+}
