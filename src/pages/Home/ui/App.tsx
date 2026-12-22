@@ -13,7 +13,9 @@ export const App = () => {
 
 	return (
 		<main className="flex min-h-dvh w-full flex-col items-center justify-center p-4">
-			<h1 className="mb-12 text-center text-6xl text-gray-600">{t('title')}</h1>
+			<h1 className="mb-12 text-center text-4xl text-gray-600 md:text-6xl">
+				{t('title')}
+			</h1>
 			<Button
 				className="w-46"
 				onClick={() => setIsFilterOpen(true)}
