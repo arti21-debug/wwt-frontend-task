@@ -1,6 +1,6 @@
 import { FilterItem } from './types/Filter'
 
-// Imitates an API request, replace the body with a real call when it is ready
+/** Имитирует запрос к API: возвращает список фильтров из `filterData.json`. */
 export const getFilters = async (): Promise<FilterItem[]> => {
 	const { default: data } = await import('@/shared/temp/filterData.json')
 
