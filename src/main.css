@@ -25,3 +25,8 @@
 	--shadow-dialog: 0 2px 12px #00000024;
 	--blur-overlay: 12.5px;
 }
+
+/* Страница под открытым окном не прокручивается */
+html:has(dialog[open]) {
+	overflow: hidden;
+}

@@ -1,1 +1,7 @@
-{}
+{
+	"title": "Filter",
+	"apply": "Apply",
+	"close": "Close",
+	"loading": "Loading filters...",
+	"error": "Failed to load filters"
+}
