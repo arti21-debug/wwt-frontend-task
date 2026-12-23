@@ -1,4 +1,4 @@
-import { FormEvent, useState } from 'react'
+import { FormEvent, MouseEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { SearchRequestFilter } from '@/shared/api/types/SearchRequest/SearchRequestFilter'
@@ -27,6 +27,16 @@ export const FilterModal = ({ onClose }: FilterModalProps) => {
 	const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault()
 		setNewFilters(getSelectedFilters(event.currentTarget, filters))
+	}
+
+	// Только снимает отметки: сохранённый выбор изменится после подтверждения.
+	// Обычный сброс формы не подходит, он вернёт отметки, стоявшие при открытии
+	const handleClear = (event: MouseEvent<HTMLButtonElement>) => {
+		event.currentTarget.form
+			?.querySelectorAll<HTMLInputElement>('input:checked')
+			.forEach(input => {
+				input.checked = false
+			})
 	}
 
 	return (
@@ -60,13 +70,20 @@ export const FilterModal = ({ onClose }: FilterModalProps) => {
 								}
 							/>
 						))}
-						<div className="flex justify-center pt-8">
+						<div className="relative flex flex-col items-center justify-center gap-6 pt-8 md:flex-row">
 							<Button
 								type="submit"
 								className="w-46"
 							>
 								{t('apply')}
 							</Button>
+							<button
+								type="button"
+								className="cursor-pointer underline md:absolute md:right-0"
+								onClick={handleClear}
+							>
+								{t('clearAll')}
+							</button>
 						</div>
 					</form>
 				)}

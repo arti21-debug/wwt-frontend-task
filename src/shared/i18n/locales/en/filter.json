@@ -1,6 +1,7 @@
 {
 	"title": "Filter",
 	"apply": "Apply",
+	"clearAll": "Clear all parameters",
 	"confirmTitle": "Do you want to apply new filter",
 	"useOld": "Use old filter",
 	"applyNew": "Apply new filter",

@@ -89,4 +89,23 @@ describe('App', () => {
 		expect(screen.getByLabelText('Lunch included')).toBeChecked()
 		expect(getShownFilters()).toEqual([])
 	})
+
+	it('снимает все отметки, а сохраняет это только после подтверждения', async () => {
+		await openFilter()
+		fireEvent.click(screen.getByLabelText('Lunch included'))
+		click('Apply')
+		click('Apply new filter')
+
+		await openFilter()
+		fireEvent.click(screen.getByLabelText('Gym'))
+		click('Clear all parameters')
+		screen
+			.getAllByRole('checkbox')
+			.forEach(checkbox => expect(checkbox).not.toBeChecked())
+		expect(getShownFilters()).toEqual([lunchFilter])
+
+		click('Apply')
+		click('Apply new filter')
+		expect(getShownFilters()).toEqual([])
+	})
 })
