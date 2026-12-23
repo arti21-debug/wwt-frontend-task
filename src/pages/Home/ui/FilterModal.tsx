@@ -79,7 +79,7 @@ export const FilterModal = ({ onClose }: FilterModalProps) => {
 							</Button>
 							<button
 								type="button"
-								className="cursor-pointer underline md:absolute md:right-0"
+								className="cursor-pointer text-link underline underline-offset-4 md:absolute md:right-0"
 								onClick={handleClear}
 							>
 								{t('clearAll')}
